@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejoins l'équipe — GLOBAL COACHING</title>
+<meta name="description" content="Questionnaire de candidature GLOBAL COACHING. Réponds aux questions et réserve ton call avec Coach Patrick.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#09090A;
+    --ink-2:#101012;
+    --ink-3:#17171A;
+    --line:#232327;
+    --accent:#F5E003;
+    --white:#F4F4F2;
+    --grey:#8A8A90;
+    --bevel:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Archivo',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:var(--accent);color:var(--ink);}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .clip{clip-path:polygon(var(--bevel) 0,100% 0,100% calc(100% - var(--bevel)),calc(100% - var(--bevel)) 100%,0 100%,0 var(--bevel));}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,5vw,56px);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(9,9,10,.92);backdrop-filter:blur(8px);z-index:50;
+  }
+  .brand{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--white);text-decoration:none;text-transform:uppercase;}
+  .brand span{color:var(--accent);}
+  .top-links{display:flex;gap:10px;}
+  .btn-ghost{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--white);text-decoration:none;border:1px solid var(--line);padding:10px 16px;
+    transition:border-color .2s,color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ===== Hero ===== */
+  .q-hero{padding:clamp(48px,8vw,90px) clamp(20px,5vw,56px) clamp(28px,4vw,44px);max-width:1080px;margin:0 auto;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+  .eyebrow::before{content:"";display:block;width:34px;height:2px;background:var(--accent);}
+  .q-hero h1{
+    font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em;
+    font-size:clamp(42px,8vw,88px);
+  }
+  .q-hero h1 em{font-style:normal;color:var(--accent);}
+  .q-hero p{color:var(--grey);max-width:560px;margin-top:18px;font-size:16px;line-height:1.6;}
+
+  /* ===== Progress ===== */
+  .progress-wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px) 8px;}
+  .progress-meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:10px;}
+  .progress-meta b{color:var(--accent);font-weight:500;}
+  .progress-bar{height:3px;background:var(--line);position:relative;overflow:hidden;}
+  .progress-bar i{position:absolute;inset:0;right:auto;width:0%;background:var(--accent);transition:width .35s ease;}
+
+  /* ===== Form shell ===== */
+  .shell{max-width:1080px;margin:26px auto 100px;padding:0 clamp(20px,5vw,56px);}
+  .panel{
+    background:var(--ink-2);border:1px solid var(--line);
+    padding:clamp(26px,4vw,48px);
+    position:relative;
+  }
+  .panel::before{
+    content:"";position:absolute;top:0;left:0;width:46px;height:46px;
+    background:linear-gradient(135deg,var(--accent) 0 2px,transparent 2px);
+    clip-path:polygon(0 0,100% 0,0 100%);
+    opacity:.9;
+  }
+
+  .step{display:none;animation:rise .35s ease;}
+  .step.active{display:block;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){
+    .step{animation:none;}
+    html{scroll-behavior:auto;}
+    .progress-bar i{transition:none;}
+  }
+
+  .step-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;}
+  .step h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(26px,4vw,40px);letter-spacing:.01em;margin-bottom:26px;}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:680px){.grid{grid-template-columns:1fr;}}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field.full{grid-column:1/-1;}
+  label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);}
+  label .req{color:var(--accent);}
+  input[type=text],input[type=email],input[type=tel],input[type=number],textarea{
+    background:var(--ink);border:1px solid var(--line);color:var(--white);
+    font-family:'Archivo',sans-serif;font-size:16px;padding:14px 16px;outline:none;
+    transition:border-color .2s;width:100%;
+  }
+  textarea{min-height:120px;resize:vertical;}
+  input:focus,textarea:focus{border-color:var(--accent);}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,.choice:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* choice cards */
+  .choices{display:grid;gap:10px;}
+  .choices.cols-2{grid-template-columns:1fr 1fr;}
+  .choices.inline{grid-template-columns:repeat(auto-fit,minmax(64px,1fr));}
+  @media(max-width:680px){.choices.cols-2{grid-template-columns:1fr;}}
+  .choice{position:relative;}
+  .choice input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+  .choice span{
+    display:flex;align-items:center;justify-content:flex-start;gap:12px;
+    border:1px solid var(--line);background:var(--ink);
+    padding:14px 16px;font-size:15px;font-weight:500;cursor:pointer;
+    transition:border-color .15s,background .15s,color .15s;user-select:none;min-height:52px;
+  }
+  .choices.inline .choice span{justify-content:center;font-family:'JetBrains Mono',monospace;}
+  .choice span::before{
+    content:"";width:10px;height:10px;border:1px solid var(--grey);flex:0 0 auto;
+    transform:rotate(45deg);transition:background .15s,border-color .15s;
+  }
+  .choices.inline .choice span::before{display:none;}
+  .choice input:checked + span{border-color:var(--accent);background:var(--ink-3);color:var(--accent);}
+  .choice input:checked + span::before{background:var(--accent);border-color:var(--accent);}
+  .choice:hover span{border-color:var(--grey);}
+
+  .hint{font-size:13px;color:var(--grey);margin-top:6px;line-height:1.5;}
+  .error-msg{display:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF5A5A;margin-top:14px;letter-spacing:.06em;}
+  .error-msg.show{display:block;}
+
+  /* nav buttons */
+  .nav-row{display:flex;justify-content:space-between;gap:14px;margin-top:34px;}
+  .btn{
+    font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:16px;
+    padding:16px 34px;cursor:pointer;border:none;transition:transform .12s,filter .15s;
+  }
+  .btn-accent{background:var(--accent);color:var(--ink);}
+  .btn-accent:hover{filter:brightness(1.08);}
+  .btn-accent:active{transform:translateY(1px);}
+  .btn-line{background:transparent;color:var(--grey);border:1px solid var(--line);}
+  .btn-line:hover{color:var(--white);border-color:var(--grey);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none;}
+
+  /* ===== Calendar ===== */
+  .booking{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:6px;}
+  @media(max-width:760px){.booking{grid-template-columns:1fr;}}
+  .cal{border:1px solid var(--line);background:var(--ink);padding:18px;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .cal-head b{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:18px;font-weight:400;}
+  .cal-btn{background:none;border:1px solid var(--line);color:var(--white);width:38px;height:38px;cursor:pointer;font-size:16px;transition:border-color .15s,color .15s;}
+  .cal-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);}
+  .cal-btn[disabled]{opacity:.3;cursor:not-allowed;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cal-dow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);text-transform:uppercase;text-align:center;padding:6px 0;letter-spacing:.08em;}
+  .cal-day{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    background:var(--ink-2);border:1px solid transparent;color:var(--white);cursor:pointer;
+    transition:border-color .12s,background .12s,color .12s;
+  }
+  .cal-day:hover:not([disabled]){border-color:var(--grey);}
+  .cal-day[disabled]{color:#3A3A40;background:transparent;cursor:default;}
+  .cal-day.selected{background:var(--accent);color:var(--ink);font-weight:700;}
+  .cal-day.today:not(.selected){border-color:var(--accent);color:var(--accent);}
+
+  .slots h3{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px;font-weight:500;}
+  .slots h3 b{color:var(--accent);font-weight:500;}
+  .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:340px;overflow:auto;padding-right:4px;}
+  .slot{
+    font-family:'JetBrains Mono',monospace;font-size:13px;padding:12px 0;text-align:center;
+    background:var(--ink);border:1px solid var(--line);color:var(--white);cursor:pointer;
+    transition:border-color .12s,background .12s,color .12s;
+  }
+  .slot:hover{border-color:var(--grey);}
+  .slot.selected{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700;}
+  .slot-empty{color:var(--grey);font-size:14px;border:1px dashed var(--line);padding:26px;text-align:center;grid-column:1/-1;}
+
+  /* recap */
+  .recap{border:1px solid var(--line);background:var(--ink);padding:22px;margin-top:8px;}
+  .recap dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;}
+  .recap dt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);padding-top:2px;}
+  .recap dd{color:var(--white);}
+  .recap dd.hl{color:var(--accent);font-weight:600;}
+
+  /* success */
+  .success{text-align:center;padding:40px 10px;}
+  .success .mark{
+    width:74px;height:74px;margin:0 auto 26px;background:var(--accent);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  }
+  .success h2{margin-bottom:14px;}
+  .success p{color:var(--grey);max-width:480px;margin:0 auto 8px;line-height:1.6;}
+  .success .when{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:15px;margin:18px 0 26px;letter-spacing:.04em;}
+
+  footer{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--grey);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
+  footer a{color:var(--grey);text-decoration:none;}
+  footer a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">GLOBAL<span>.</span>COACHING</a>
+  <nav class="top-links">
+    <a class="btn-ghost" href="index.html">← Retour au site</a>
+    <a class="btn-ghost" href="https://www.instagram.com/coachfrenchriviera" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<section class="q-hero">
+  <div class="eyebrow">Candidature — Coaching 12 semaines</div>
+  <h1>Rejoins<br>l'équipe <em>GLOBAL COACHING</em></h1>
+  <p>Réponds à ces quelques questions pour que Coach Patrick comprenne ton point de départ et ton objectif. À la fin, tu choisis directement le créneau de ton bilan. Moins de 3 minutes.</p>
+</section>
+
+<div class="progress-wrap" aria-hidden="true">
+  <div class="progress-meta"><span>Étape <b id="p-cur">1</b> / <span id="p-total">7</span></span><span id="p-label">Coordonnées</span></div>
+  <div class="progress-bar"><i id="p-fill"></i></div>
+</div>
+
+<main class="shell">
+  <form id="coach-form" class="panel clip" novalidate>
+
+    <!-- STEP 1 : Coordonnées -->
+    <fieldset class="step active" data-label="Coordonnées">
+      <div class="step-tag">01 / Coordonnées</div>
+      <h2>Qui es-tu ?</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="f-prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="f-prenom" name="prenom" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="f-nom">Nom de famille <span class="req">*</span></label>
+          <input type="text" id="f-nom" name="nom" autocomplete="family-name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Adresse e-mail <span class="req">*</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-tel">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="f-tel" name="telephone" autocomplete="tel" required>
+        </div>
+        <div class="field full">
+          <label for="f-insta">@Instagram (facultatif)</label>
+          <input type="text" id="f-insta" name="instagram" placeholder="@ton_compte">
+        </div>
+      </div>
+      <p class="error-msg" data-error>// Remplis les champs obligatoires pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 2 : Objectif principal -->
+    <fieldset class="step" data-label="Objectif principal">
+      <div class="step-tag">02 / Objectif principal</div>
+      <h2>Quel est TON objectif n°1 pour les 12 prochaines semaines ?</h2>
+      <div class="choices" data-required>
+        <label class="choice"><input type="radio" name="objectif" value="Perte de gras (sèche)"><span>Perte de gras (sèche)</span></label>
+        <label class="choice"><input type="radio" name="objectif" value="Prendre du muscle (prise de masse)"><span>Prendre du muscle (prise de masse)</span></label>
+        <label class="choice"><input type="radio" name="objectif" value="Recomposition corporelle"><span>Recomposition corporelle</span></label>
+        <label class="choice"><input type="radio" name="objectif" value="Remise en forme / santé"><span>Remise en forme / santé</span></label>
+        <label class="choice"><input type="radio" name="objectif" value="Amélioration des qualités physiques"><span>Amélioration des qualités physiques</span></label>
+      </div>
+      <p class="error-msg" data-error>// Choisis ton objectif pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 3 : Délais & motivation -->
+    <fieldset class="step" data-label="Délais &amp; motivation">
+      <div class="step-tag">03 / Délais &amp; motivation</div>
+      <h2>Délais &amp; motivation</h2>
+      <div class="grid">
+        <div class="field full">
+          <label>As-tu une échéance ? <span class="req">*</span></label>
+          <div class="choices cols-2" data-required>
+            <label class="choice"><input type="radio" name="echeance" value="Oui, date précise (compétition, vacances, événement)"><span>Oui, date précise (compétition, vacances, événement)</span></label>
+            <label class="choice"><input type="radio" name="echeance" value="Non, le plus tôt possible"><span>Non, le plus tôt possible</span></label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Sur une échelle de 1 à 5, à quel point es-tu motivé(e) ? <span class="req">*</span></label>
+          <div class="choices inline" data-required>
+            <label class="choice"><input type="radio" name="motivation" value="1"><span>1</span></label>
+            <label class="choice"><input type="radio" name="motivation" value="2"><span>2</span></label>
+            <label class="choice"><input type="radio" name="motivation" value="3"><span>3</span></label>
+            <label class="choice"><input type="radio" name="motivation" value="4"><span>4</span></label>
+            <label class="choice"><input type="radio" name="motivation" value="5"><span>5</span></label>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="f-pourquoi">Pourquoi maintenant ?</label>
+          <textarea id="f-pourquoi" name="pourquoi" placeholder="Dis-le avec tes mots. Pas de bonne ou de mauvaise réponse."></textarea>
+        </div>
+      </div>
+      <p class="error-msg" data-error>// Réponds aux questions obligatoires pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 4 : Expérience & entraînement -->
+    <fieldset class="step" data-label="Expérience &amp; entraînement">
+      <div class="step-tag">04 / Expérience &amp; entraînement</div>
+      <h2>Ton entraînement aujourd'hui</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="f-annees">Années d'entraînement</label>
+          <input type="number" id="f-annees" name="annees_entrainement" min="0" max="60" step="0.5" placeholder="Ex : 2">
+        </div>
+        <div class="field full">
+          <label>Nombre d'entraînements par semaine <span class="req">*</span></label>
+          <div class="choices inline" data-required>
+            <label class="choice"><input type="radio" name="seances" value="2"><span>2</span></label>
+            <label class="choice"><input type="radio" name="seances" value="3"><span>3</span></label>
+            <label class="choice"><input type="radio" name="seances" value="4"><span>4</span></label>
+            <label class="choice"><input type="radio" name="seances" value="5"><span>5</span></label>
+            <label class="choice"><input type="radio" name="seances" value="6"><span>6</span></label>
+            <label class="choice"><input type="radio" name="seances" value="6+"><span>6+</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="error-msg" data-error>// Indique ta fréquence d'entraînement pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 5 : Nutrition & habitudes -->
+    <fieldset class="step" data-label="Nutrition &amp; habitudes">
+      <div class="step-tag">05 / Nutrition &amp; habitudes</div>
+      <h2>Nutrition &amp; habitudes</h2>
+      <div class="grid">
+        <div class="field full">
+          <label>Souhaites-tu un suivi nutritionnel ? <span class="req">*</span></label>
+          <div class="choices cols-2" data-required>
+            <label class="choice"><input type="radio" name="suivi_nutrition" value="Oui"><span>Oui</span></label>
+            <label class="choice"><input type="radio" name="suivi_nutrition" value="Non"><span>Non</span></label>
+            <label class="choice"><input type="radio" name="suivi_nutrition" value="Pas sûr"><span>Pas sûr</span></label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Suivi actuel <span class="req">*</span></label>
+          <div class="choices cols-2" data-required>
+            <label class="choice"><input type="radio" name="suivi_actuel" value="Aucun"><span>Aucun</span></label>
+            <label class="choice"><input type="radio" name="suivi_actuel" value="Suivi perso"><span>Suivi perso</span></label>
+            <label class="choice"><input type="radio" name="suivi_actuel" value="Coach / plan actuel"><span>Coach / plan actuel</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="error-msg" data-error>// Réponds aux deux questions pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 6 : Investir sur toi -->
+    <fieldset class="step" data-label="Investir sur toi">
+      <div class="step-tag">06 / Investir sur toi</div>
+      <h2>Investir sur toi</h2>
+      <div class="grid">
+        <div class="field full">
+          <label>Si le plan te convient, es-tu prêt(e) à investir sur toi pendant 12 semaines ? <span class="req">*</span></label>
+          <div class="choices cols-2" data-required>
+            <label class="choice"><input type="radio" name="pret_investir" value="Oui, je suis prêt(e)"><span>Oui, je suis prêt(e)</span></label>
+            <label class="choice"><input type="radio" name="pret_investir" value="Oui, mais j'ai des questions"><span>Oui, mais j'ai des questions</span></label>
+            <label class="choice"><input type="radio" name="pret_investir" value="Pas tout de suite"><span>Pas tout de suite</span></label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Quelle fourchette te semble confortable chaque mois ? <span class="req">*</span></label>
+          <div class="choices inline" data-required>
+            <label class="choice"><input type="radio" name="budget" value="< 60 €"><span>&lt; 60 €</span></label>
+            <label class="choice"><input type="radio" name="budget" value="60–100 €"><span>60–100 €</span></label>
+            <label class="choice"><input type="radio" name="budget" value="100–150 €"><span>100–150 €</span></label>
+            <label class="choice"><input type="radio" name="budget" value="+ 150 €"><span>+ 150 €</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="error-msg" data-error>// Réponds aux deux questions pour continuer.</p>
+    </fieldset>
+
+    <!-- STEP 7 : Disponibilités & call + calendrier -->
+    <fieldset class="step" data-label="Réserve ton call">
+      <div class="step-tag">07 / Disponibilités &amp; call</div>
+      <h2>Réserve ton call</h2>
+      <div class="field full" style="margin-bottom:22px;">
+        <label>Comment souhaites-tu être recontacté(e) ? <span class="req">*</span></label>
+        <div class="choices cols-2" data-required>
+          <label class="choice"><input type="radio" name="contact" value="Appel"><span>Appel</span></label>
+          <label class="choice"><input type="radio" name="contact" value="Message (SMS / WhatsApp)"><span>Message (SMS / WhatsApp)</span></label>
+          <label class="choice"><input type="radio" name="contact" value="E-mail"><span>E-mail</span></label>
+          <label class="choice"><input type="radio" name="contact" value="Instagram (DM)"><span>Instagram (DM)</span></label>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Choisis le créneau de ton bilan <span class="req">*</span></label>
+        <div class="booking">
+          <div class="cal" role="group" aria-label="Calendrier de réservation">
+            <div class="cal-head">
+              <button type="button" class="cal-btn" id="cal-prev" aria-label="Mois précédent">‹</button>
+              <b id="cal-title">—</b>
+              <button type="button" class="cal-btn" id="cal-next" aria-label="Mois suivant">›</button>
+            </div>
+            <div class="cal-grid" id="cal-dows"></div>
+            <div class="cal-grid" id="cal-days"></div>
+          </div>
+          <div class="slots">
+            <h3 id="slot-title">Sélectionne d'abord une date</h3>
+            <div class="slot-grid" id="slot-grid">
+              <div class="slot-empty">Les créneaux s'afficheront ici.</div>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Bilan découverte gratuit de 20 min avec Coach Patrick — par téléphone ou visio, selon ton choix ci-dessus.</p>
+      </div>
+      <p class="error-msg" data-error>// Choisis un mode de contact, une date et un créneau.</p>
+    </fieldset>
+
+    <!-- STEP 8 : Recap -->
+    <fieldset class="step" data-label="Confirmation">
+      <div class="step-tag">08 / Confirmation</div>
+      <h2>Vérifie &amp; envoie</h2>
+      <div class="recap clip">
+        <dl id="recap-list"></dl>
+      </div>
+      <p class="hint" style="margin-top:14px;">En envoyant ce formulaire, tu acceptes d'être recontacté(e) par GLOBAL COACHING au sujet de ta candidature. Tes réponses restent confidentielles.</p>
+      <p class="error-msg" data-error>// L'envoi a échoué. Réessaie ou écris-nous en DM Instagram.</p>
+    </fieldset>
+
+    <!-- SUCCESS -->
+    <div class="step" id="step-success">
+      <div class="success">
+        <div class="mark">✓</div>
+        <h2 style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(26px,4vw,40px);">Candidature envoyée</h2>
+        <p>Ton créneau est réservé. Coach Patrick te confirme le rendez-vous rapidement via le canal que tu as choisi.</p>
+        <p class="when" id="success-when"></p>
+        <a class="btn btn-accent clip" href="https://www.instagram.com/coachfrenchriviera" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">Suivre @coachfrenchriviera</a>
+      </div>
+    </div>
+
+    <div class="nav-row" id="nav-row">
+      <button type="button" class="btn btn-line" id="btn-prev">← Retour</button>
+      <button type="button" class="btn btn-accent clip" id="btn-next">Continuer →</button>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <span>© GLOBAL COACHING — Coach Patrick</span>
+  <a href="index.html">ton-site</a>
+</footer>
+
+<script>
+/* ============================================================
+   GLOBAL COACHING — Questionnaire + réservation de call
+   CONFIG : remplace l'e-mail ci-dessous par l'adresse réelle
+   du coach (voir CLAUDE.md > placeholders). Le formulaire est
+   envoyé via FormSubmit (https://formsubmit.co) : la toute
+   première soumission déclenche un e-mail d'activation à
+   cette adresse — il faut cliquer "Activate" une seule fois.
+   ============================================================ */
+const CONFIG = {
+  email: "TON-EMAIL@exemple.com",     // ← PLACEHOLDER à remplacer
+  slotStartHour: 9,                        // premier créneau : 9h00
+  slotEndHour: 19,                         // dernier créneau : 18h30
+  slotMinutes: 30,                         // durée d'un créneau
+  closedWeekdays: [0],                     // 0 = dimanche fermé
+  maxWeeksAhead: 8                         // réservation jusqu'à 8 semaines
+};
+
+(function () {
+  const form = document.getElementById('coach-form');
+  const steps = Array.from(form.querySelectorAll('.step')).filter(s => s.id !== 'step-success');
+  const successStep = document.getElementById('step-success');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const navRow = document.getElementById('nav-row');
+  const pCur = document.getElementById('p-cur');
+  const pTotal = document.getElementById('p-total');
+  const pLabel = document.getElementById('p-label');
+  const pFill = document.getElementById('p-fill');
+  let current = 0;
+
+  pTotal.textContent = steps.length;
+
+  /* ---------- Navigation ---------- */
+  function show(i) {
+    steps.forEach((s, k) => s.classList.toggle('active', k === i));
+    successStep.classList.remove('active');
+    current = i;
+    btnPrev.style.visibility = i === 0 ? 'hidden' : 'visible';
+    btnNext.textContent = i === steps.length - 1 ? 'Envoyer ma candidature' : 'Continuer →';
+    pCur.textContent = i + 1;
+    pLabel.textContent = steps[i].dataset.label;
+    pFill.style.width = ((i + 1) / steps.length * 100) + '%';
+    window.scrollTo({ top: document.querySelector('.progress-wrap').offsetTop - 90, behavior: 'smooth' });
+    if (i === steps.length - 1) buildRecap();
+  }
+
+  function stepValid(i) {
+    const step = steps[i];
+    let ok = true;
+    step.querySelectorAll('input[required]').forEach(inp => {
+      if (!inp.checkValidity()) ok = false;
+    });
+    step.querySelectorAll('[data-required]').forEach(group => {
+      if (!group.querySelector('input:checked')) ok = false;
+    });
+    if (step.dataset.label === 'Réserve ton call') {
+      if (!booking.date || !booking.time) ok = false;
+    }
+    const err = step.querySelector('[data-error]');
+    if (err) err.classList.toggle('show', !ok);
+    return ok;
+  }
+
+  btnNext.addEventListener('click', () => {
+    if (!stepValid(current)) return;
+    if (current < steps.length - 1) show(current + 1);
+    else submit();
+  });
+  btnPrev.addEventListener('click', () => { if (current > 0) show(current - 1); });
+
+  /* ---------- Calendrier ---------- */
+  const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const DOWS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const today = new Date(); today.setHours(0,0,0,0);
+  const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + CONFIG.maxWeeksAhead * 7);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  const booking = { date: null, time: null };
+
+  const calTitle = document.getElementById('cal-title');
+  const calDays = document.getElementById('cal-days');
+  const calDows = document.getElementById('cal-dows');
+  const calPrev = document.getElementById('cal-prev');
+  const calNext = document.getElementById('cal-next');
+  const slotGrid = document.getElementById('slot-grid');
+  const slotTitle = document.getElementById('slot-title');
+
+  DOWS.forEach(d => { const el = document.createElement('div'); el.className = 'cal-dow'; el.textContent = d; calDows.appendChild(el); });
+
+  function fmtDate(d) {
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function renderCal() {
+    calTitle.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+    calDays.innerHTML = '';
+    const first = new Date(view);
+    let offset = (first.getDay() + 6) % 7; // lundi = 0
+    for (let i = 0; i < offset; i++) calDays.appendChild(document.createElement('div'));
+    const daysInMonth = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(view.getFullYear(), view.getMonth(), d);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cal-day';
+      btn.textContent = d;
+      const disabled = date < today || date > maxDate || CONFIG.closedWeekdays.includes(date.getDay());
+      if (disabled) btn.disabled = true;
+      if (date.getTime() === today.getTime()) btn.classList.add('today');
+      if (booking.date && date.getTime() === booking.date.getTime()) btn.classList.add('selected');
+      btn.addEventListener('click', () => { booking.date = date; booking.time = null; renderCal(); renderSlots(); });
+      calDays.appendChild(btn);
+    }
+    const prevMonth = new Date(view.getFullYear(), view.getMonth(), 0);
+    calPrev.disabled = prevMonth < new Date(today.getFullYear(), today.getMonth(), 1);
+    calNext.disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) > maxDate;
+  }
+
+  function renderSlots() {
+    slotGrid.innerHTML = '';
+    if (!booking.date) {
+      slotTitle.textContent = "Sélectionne d'abord une date";
+      slotGrid.innerHTML = '<div class="slot-empty">Les créneaux s\'afficheront ici.</div>';
+      return;
+    }
+    slotTitle.innerHTML = 'Créneaux — <b>' + fmtDate(booking.date) + '</b>';
+    const now = new Date();
+    for (let h = CONFIG.slotStartHour; h < CONFIG.slotEndHour; h++) {
+      for (let m = 0; m < 60; m += CONFIG.slotMinutes) {
+        const t = new Date(booking.date); t.setHours(h, m, 0, 0);
+        if (t <= now) continue; // pas de créneaux passés aujourd'hui
+        const label = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+        const s = document.createElement('button');
+        s.type = 'button'; s.className = 'slot'; s.textContent = label;
+        if (booking.time === label) s.classList.add('selected');
+        s.addEventListener('click', () => { booking.time = label; renderSlots(); });
+        slotGrid.appendChild(s);
+      }
+    }
+    if (!slotGrid.children.length) slotGrid.innerHTML = '<div class="slot-empty">Plus de créneaux ce jour — choisis une autre date.</div>';
+  }
+
+  calPrev.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); });
+  calNext.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
+  renderCal(); renderSlots();
+
+  /* ---------- Recap ---------- */
+  function collect() {
+    const fd = new FormData(form);
+    const v = k => (fd.get(k) || '').toString().trim();
+    return {
+      'Prénom': v('prenom'), 'Nom': v('nom'), 'E-mail': v('email'), 'Téléphone': v('telephone'),
+      'Instagram': v('instagram') || '—',
+      'Objectif n°1 (12 semaines)': v('objectif'),
+      'Échéance': v('echeance'),
+      'Motivation (1–5)': v('motivation'),
+      'Pourquoi maintenant': v('pourquoi') || '—',
+      "Années d'entraînement": v('annees_entrainement') || '—',
+      'Séances / semaine': v('seances'),
+      'Suivi nutritionnel souhaité': v('suivi_nutrition'),
+      'Suivi actuel': v('suivi_actuel'),
+      'Prêt(e) à investir 12 semaines': v('pret_investir'),
+      'Budget mensuel': v('budget'),
+      'Contact préféré': v('contact'),
+      'Rendez-vous': booking.date ? (fmtDate(booking.date) + ' à ' + booking.time) : '—'
+    };
+  }
+
+  function buildRecap() {
+    const data = collect();
+    const dl = document.getElementById('recap-list');
+    dl.innerHTML = '';
+    Object.entries(data).forEach(([k, val]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = val;
+      if (k === 'Rendez-vous') dd.className = 'hl';
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  /* ---------- Envoi ---------- */
+  async function submit() {
+    const data = collect();
+    btnNext.disabled = true; btnNext.textContent = 'Envoi…';
+    const err = steps[current].querySelector('[data-error]');
+    err.classList.remove('show');
+    try {
+      const payload = Object.assign({}, data, {
+        _subject: '🔥 Nouvelle candidature — ' + data['Prénom'] + ' ' + data['Nom'] + ' (' + data['Rendez-vous'] + ')',
+        _template: 'table',
+        _captcha: 'false'
+      });
+      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONFIG.email), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('send failed');
+      showSuccess(data);
+    } catch (e) {
+      err.classList.add('show');
+      btnNext.disabled = false; btnNext.textContent = 'Envoyer ma candidature';
+    }
+  }
+
+  function showSuccess(data) {
+    steps.forEach(s => s.classList.remove('active'));
+    successStep.classList.add('active');
+    navRow.style.display = 'none';
+    document.getElementById('success-when').textContent = '📅 ' + data['Rendez-vous'] + ' — contact : ' + data['Contact préféré'];
+    pFill.style.width = '100%';
+    pLabel.textContent = 'Terminé';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* Enter = étape suivante (hors textarea) */
+  form.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); btnNext.click(); }
+  });
+})();
+</script>
+</body>
+</html>
